@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="RecipeBook.Data/RecipeBook.Data.csproj" />
+  <Project Path="RecipeBook.Web/RecipeBook.Web.csproj" />
+</Solution>
