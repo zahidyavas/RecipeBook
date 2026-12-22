@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using RecipeBook.Data.Abstract;
 using RecipeBook.Data.Concrete;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -9,6 +10,8 @@ builder.Services.AddControllersWithViews();
 builder.Services.AddDbContext<RecipeDbContext>(options =>
     options.UseSqlite(builder.Configuration.GetConnectionString("RecipeDbConnection"), p => p.MigrationsAssembly("RecipeBook.Web"))
 );
+
+builder.Services.AddScoped<IRecipeRepository, EFRecipeRepository>();
 
 var app = builder.Build();
 
