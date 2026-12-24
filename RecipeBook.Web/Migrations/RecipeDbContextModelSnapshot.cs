@@ -15,7 +15,7 @@ partial class RecipeDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261222152433_InitialCreate";
+    public override string LastMigrationId => "20261222174356_UpdatedSeedData";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -156,7 +156,7 @@ partial class RecipeDbContextModelSnapshot : ModelSnapshot
                     {
                         Id = 3,
                         CookMinutes = 45,
-                        CreatedAt = new DateTime(2026, 12, 22, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                        CreatedAt = new DateTime(2026, 12, 21, 0, 0, 0, 0, DateTimeKind.Unspecified),
                         Description = "Patlıcan ve kıyma ile yapılan klasik bir Türk yemeği.",
                         Difficulty = 2,
                         Instructions = "Patlıcanları kızartın.\nKıymayı kavurun.\nPatlıcanları doldurun ve fırında pişirin.",
@@ -169,7 +169,7 @@ partial class RecipeDbContextModelSnapshot : ModelSnapshot
                     {
                         Id = 4,
                         CookMinutes = 30,
-                        CreatedAt = new DateTime(2026, 12, 23, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                        CreatedAt = new DateTime(2026, 12, 19, 0, 0, 0, 0, DateTimeKind.Unspecified),
                         Description = "Küçük hamur parçaları ile yapılan geleneksel bir Türk yemeği.",
                         Difficulty = 3,
                         Instructions = "Hamuru açın ve küçük parçalar kesin.\nKıymayı hazırlayın ve hamurları doldurun.\nMantıları haşlayın ve yoğurt ile servis edin.",
@@ -182,7 +182,7 @@ partial class RecipeDbContextModelSnapshot : ModelSnapshot
                     {
                         Id = 5,
                         CookMinutes = 0,
-                        CreatedAt = new DateTime(2026, 12, 24, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                        CreatedAt = new DateTime(2026, 12, 22, 0, 0, 0, 0, DateTimeKind.Unspecified),
                         Description = "Taze sebzelerle yapılan hafif ve ferahlatıcı bir salata.",
                         Difficulty = 1,
                         Instructions = "Domates, salatalık, biber ve soğanı doğrayın.\nZeytinyağı ve limon suyu ile karıştırın.",
@@ -195,7 +195,7 @@ partial class RecipeDbContextModelSnapshot : ModelSnapshot
                     {
                         Id = 6,
                         CookMinutes = 20,
-                        CreatedAt = new DateTime(2026, 12, 25, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                        CreatedAt = new DateTime(2026, 12, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
                         Description = "Klasik bir Türk tatlısı.",
                         Difficulty = 2,
                         Instructions = "İrmiği kavurun.\nŞeker ve suyu ekleyin.\nKıvam alana kadar karıştırın.",
@@ -208,7 +208,7 @@ partial class RecipeDbContextModelSnapshot : ModelSnapshot
                     {
                         Id = 7,
                         CookMinutes = 40,
-                        CreatedAt = new DateTime(2026, 12, 26, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                        CreatedAt = new DateTime(2026, 12, 12, 0, 0, 0, 0, DateTimeKind.Unspecified),
                         Description = "Fırında pişirilen geleneksel bir Türk tatlısı.",
                         Difficulty = 2,
                         Instructions = "Sütü kaynatın.\nPirinç ve şekeri ekleyin.\nFırında pişirin ve soğumaya bırakın.",
@@ -221,7 +221,7 @@ partial class RecipeDbContextModelSnapshot : ModelSnapshot
                     {
                         Id = 8,
                         CookMinutes = 15,
-                        CreatedAt = new DateTime(2026, 12, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                        CreatedAt = new DateTime(2026, 12, 11, 0, 0, 0, 0, DateTimeKind.Unspecified),
                         Description = "Yumurtalı ve domatesli bir kahvaltılık.",
                         Difficulty = 1,
                         Instructions = "Domatesleri doğrayın.\nBiberleri kavurun.\nYumurtaları ekleyin ve karıştırın.",

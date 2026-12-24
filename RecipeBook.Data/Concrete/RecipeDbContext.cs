@@ -72,7 +72,7 @@ public class RecipeDbContext : DbContext
                 CookMinutes = 45,
                 Servings = 4,
                 Difficulty = Difficulty.DifficultyLevel.Medium,
-                CreatedAt = new DateTime(2026, 12, 22)
+                CreatedAt = new DateTime(2026, 12, 21)
             },
             new Recipe
             {
@@ -85,7 +85,7 @@ public class RecipeDbContext : DbContext
                 CookMinutes = 30,
                 Servings = 4,
                 Difficulty = Difficulty.DifficultyLevel.Hard,
-                CreatedAt = new DateTime(2026, 12, 23)
+                CreatedAt = new DateTime(2026, 12, 19)
             },
             new Recipe
             {
@@ -98,7 +98,7 @@ public class RecipeDbContext : DbContext
                 CookMinutes = 0,
                 Servings = 4,
                 Difficulty = Difficulty.DifficultyLevel.Easy,
-                CreatedAt = new DateTime(2026, 12, 24)
+                CreatedAt = new DateTime(2026, 12, 22)
             },
             new Recipe
             {
@@ -111,7 +111,7 @@ public class RecipeDbContext : DbContext
                 CookMinutes = 20,
                 Servings = 4,
                 Difficulty = Difficulty.DifficultyLevel.Medium,
-                CreatedAt = new DateTime(2026, 12, 25)
+                CreatedAt = new DateTime(2026, 12, 15)
             },
             new Recipe
             {
@@ -124,7 +124,7 @@ public class RecipeDbContext : DbContext
                 CookMinutes = 40,
                 Servings = 4,
                 Difficulty = Difficulty.DifficultyLevel.Medium,
-                CreatedAt = new DateTime(2026, 12, 26)
+                CreatedAt = new DateTime(2026, 12, 12)
             },
             new Recipe
             {
@@ -137,7 +137,7 @@ public class RecipeDbContext : DbContext
                 CookMinutes = 15,
                 Servings = 2,
                 Difficulty = Difficulty.DifficultyLevel.Easy,
-                CreatedAt = new DateTime(2026, 12, 27)
+                CreatedAt = new DateTime(2026, 12, 11)
             }
         );
 
