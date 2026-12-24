@@ -1,0 +1,42 @@
+@model RecipeListViewModel
+@{
+    ViewData["Title"] = "Tarifler";
+    var pageInfo = Model.PageInfo;
+}
+
+<div class="page-head">
+    <h1>Tarifler</h1>
+    <p>@pageInfo.TotalItems tarif</p>
+</div>
+
+@if (Model.Recipes.Count == 0)
+{
+    <div class="empty">
+        <p>Tarif bulunamadı.</p>
+        @if (pageInfo.TotalItems > 0)
+        {
+            <a class="button" asp-action="Index" asp-route-page="1">İlk sayfaya dön</a>
+        }
+    </div>
+}
+else
+{
+    <div class="recipe-grid">
+        @foreach (var recipe in Model.Recipes)
+        {
+            <partial name="_RecipeCard" model="recipe" />
+        }
+    </div>
+}
+
+@* Bütün tarifler tek sayfaya sığıyorsa sayfa numaraları gösterilmez *@
+@if (pageInfo.TotalPages > 1)
+{
+    <nav class="pagination" aria-label="Sayfalar">
+        @for (int i = 1; i <= pageInfo.TotalPages; i++)
+        {
+            <a asp-action="Index" asp-route-page="@i"
+               aria-label="Sayfa @i" aria-current="@(i == pageInfo.CurrentPage ? "page" : null)">@i</a>
+        }
+    </nav>
+}

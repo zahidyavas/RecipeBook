@@ -1,0 +1,49 @@
+@model RecipeCardViewModel
+@{
+    // Kartın rengi ve simgesi tarifin ilk kategorisinden gelir.
+    // Buradaki adlar site.css içindeki .tone-... sınıfları ve img/categories.svg içindeki id'lerle aynıdır.
+    var tone = Model.Categories.FirstOrDefault() switch
+    {
+        "Çorba" => "corba",
+        "Ana Yemek" => "ana-yemek",
+        "Salata" => "salata",
+        "Tatlı" => "tatli",
+        "Kahvaltı" => "kahvalti",
+        "İçecek" => "icecek",
+        _ => "diger"
+    };
+
+    // Enum adları İngilizce, ekranda Türkçe karşılıkları görünür.
+    var (level, difficulty) = Model.Difficulty switch
+    {
+        "Easy" => (1, "Kolay"),
+        "Medium" => (2, "Orta"),
+        "Hard" => (3, "Zor"),
+        _ => (0, Model.Difficulty)
+    };
+}
+
+<article class="recipe-card tone-@tone">
+    <div class="recipe-card__cover" aria-hidden="true">
+        <svg class="recipe-card__icon"><use href="@Url.Content("~/img/categories.svg")#@tone"></use></svg>
+    </div>
+
+    <div class="recipe-card__body">
+        <p class="recipe-card__categories">@string.Join(" · ", Model.Categories)</p>
+        <h2>@Model.Name</h2>
+        <p class="recipe-card__description">@Model.Description</p>
+    </div>
+
+    <div class="recipe-card__meta">
+        <span>@Model.TotalMinutes dk</span>
+        <span class="difficulty">
+            <span class="difficulty__dots" aria-hidden="true">
+                @for (int i = 1; i <= 3; i++)
+                {
+                    <i class="@(i <= level ? "on" : null)"></i>
+                }
+            </span>
+            @difficulty
+        </span>
+    </div>
+</article>
