@@ -12,6 +12,7 @@ builder.Services.AddDbContext<RecipeDbContext>(options =>
 );
 
 builder.Services.AddScoped<IRecipeRepository, EFRecipeRepository>();
+builder.Services.AddScoped<ICategoryRepository, EFCategoryRepository>();
 
 var app = builder.Build();
 
