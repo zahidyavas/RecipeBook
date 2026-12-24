@@ -33,7 +33,7 @@ app.MapStaticAssets();
 
 app.MapControllerRoute(
     name: "recipe_list",
-    pattern: "tarifler",
+    pattern: "tarifler/{category?}",
     defaults: new { controller = "Recipe", action = "Index" })
     .WithStaticAssets();
 

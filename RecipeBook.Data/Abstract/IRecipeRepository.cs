@@ -5,6 +5,6 @@ namespace RecipeBook.Data.Abstract;
 
 public interface IRecipeRepository
 {
-    List<Recipe> GetRecipes(int page, int pageSize);
-    int GetRecipesCount();
+    List<Recipe> GetRecipes(string? category, int page, int pageSize);
+    int GetRecipesCount(string? category);
 }

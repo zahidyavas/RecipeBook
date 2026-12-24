@@ -9,20 +9,32 @@ namespace RecipeBook.Web.Controllers
         private const int PageSize = 6;
 
         private readonly IRecipeRepository _recipeRepository;
-        public RecipeController(IRecipeRepository recipeRepository)
+        private readonly ICategoryRepository _categoryRepository;
+        public RecipeController(IRecipeRepository recipeRepository, ICategoryRepository categoryRepository)
         {
             _recipeRepository = recipeRepository;
+            _categoryRepository = categoryRepository;
         }
 
-        public IActionResult Index(int page = 1)
+        public IActionResult Index(string? category, int page = 1)
         {
             if(page < 1)
             {
                 return RedirectToAction("Index", new { page = 1 });
             }
-
+            string? categoryName = null;
+            if(!string.IsNullOrEmpty(category))
+            {
+                var selectedCategory = _categoryRepository.GetByUrl(category);
+                if(selectedCategory == null)
+                {
+                    return NotFound();
+                }
+                categoryName = selectedCategory.Name;
+            }
             var model = new RecipeListViewModel {
-                Recipes = _recipeRepository.GetRecipes(page, PageSize)
+                CategoryName = categoryName,
+                Recipes = _recipeRepository.GetRecipes(category, page, PageSize)
                 .Select(r => new RecipeCardViewModel
                 {
                     Name = r.Name,
@@ -36,7 +48,7 @@ namespace RecipeBook.Web.Controllers
                 PageInfo = new PageInfo
                 {
                     CurrentPage = page,
-                    TotalItems = _recipeRepository.GetRecipesCount(),
+                    TotalItems = _recipeRepository.GetRecipesCount(category),
                     PageSize = PageSize
                 }
             };

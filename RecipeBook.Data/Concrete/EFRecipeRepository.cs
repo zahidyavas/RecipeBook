@@ -12,7 +12,7 @@ public class EFRecipeRepository : IRecipeRepository
         _context = context;
     }
 
-    public List<Recipe> GetRecipes(int page, int pageSize)
+    public List<Recipe> GetRecipes(string? category, int page, int pageSize)
     {
         return _context.Recipes
             .Include(r => r.Categories)
@@ -23,8 +23,20 @@ public class EFRecipeRepository : IRecipeRepository
             .ToList();
     }
 
-    public int GetRecipesCount()
+    public int GetRecipesCount(string? category)
     {
-        return _context.Recipes.Count();
+        return FilterRecipes(category).Count();
+    }
+
+    private IQueryable<Recipe> FilterRecipes(string? category)
+    {
+        IQueryable<Recipe> query = _context.Recipes;
+
+        if(!string.IsNullOrEmpty(category))
+        {
+            query = query.Where(r => r.Categories.Any(c => c.Url == category));
+        }
+
+        return query;
     }
 }
