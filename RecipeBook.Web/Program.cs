@@ -31,8 +31,14 @@ app.UseAuthorization();
 app.MapStaticAssets();
 
 app.MapControllerRoute(
+    name: "recipe_list",
+    pattern: "tarifler",
+    defaults: new { controller = "Recipe", action = "Index" })
+    .WithStaticAssets();
+
+app.MapControllerRoute(
     name: "default",
-    pattern: "{controller=Home}/{action=Index}/{id?}")
+    pattern: "{controller=Recipe}/{action=Index}/{id?}")
     .WithStaticAssets();
 
 
