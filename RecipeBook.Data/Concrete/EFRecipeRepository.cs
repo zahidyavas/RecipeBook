@@ -14,7 +14,7 @@ public class EFRecipeRepository : IRecipeRepository
 
     public List<Recipe> GetRecipes(string? category, string? search, int page, int pageSize)
     {
-        return _context.Recipes
+        return FilterRecipes(category, search)
             .Include(r => r.Categories)
             .OrderByDescending(r => r.CreatedAt)
             .ThenByDescending(r => r.Id)
