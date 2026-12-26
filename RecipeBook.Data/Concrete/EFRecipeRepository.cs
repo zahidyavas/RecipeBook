@@ -1,7 +1,7 @@
 using System;
 using Microsoft.EntityFrameworkCore;
 using RecipeBook.Data.Abstract;
-
+using RecipeBook.Data.Helpers;
 namespace RecipeBook.Data.Concrete;
 
 public class EFRecipeRepository : IRecipeRepository
@@ -12,7 +12,7 @@ public class EFRecipeRepository : IRecipeRepository
         _context = context;
     }
 
-    public List<Recipe> GetRecipes(string? category, int page, int pageSize)
+    public List<Recipe> GetRecipes(string? category, string? search, int page, int pageSize)
     {
         return _context.Recipes
             .Include(r => r.Categories)
@@ -23,18 +23,24 @@ public class EFRecipeRepository : IRecipeRepository
             .ToList();
     }
 
-    public int GetRecipesCount(string? category)
+    public int GetRecipesCount(string? category, string? search)
     {
-        return FilterRecipes(category).Count();
+        return FilterRecipes(category, search).Count();
     }
 
-    private IQueryable<Recipe> FilterRecipes(string? category)
+    private IQueryable<Recipe> FilterRecipes(string? category, string? search)
     {
         IQueryable<Recipe> query = _context.Recipes;
 
         if(!string.IsNullOrEmpty(category))
         {
             query = query.Where(r => r.Categories.Any(c => c.Url == category));
+        }
+
+        if(!string.IsNullOrEmpty(search))
+        {
+            string slug = SlugHelper.Create(search);
+            query = query.Where(r => r.Url.Contains(slug));
         }
 
         return query;
