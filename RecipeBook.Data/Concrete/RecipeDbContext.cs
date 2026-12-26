@@ -4,27 +4,40 @@ using Microsoft.EntityFrameworkCore.ChangeTracking;
 
 namespace RecipeBook.Data.Concrete;
 
+// Veritabanının C# tarafındaki karşılığı. DbContext, EF Core'dan gelen hazır sınıftır.
 public class RecipeDbContext : DbContext
 {
+    // options: hangi veritabanının kullanılacağı gibi ayarlar. Program.cs içindeki AddDbContext'ten gelir.
+    // : base(options) bu ayarları DbContext sınıfına iletir.
     public RecipeDbContext(DbContextOptions<RecipeDbContext> options) : base(options)
     {
     }
 
+    // DbSet: bir tabloyu temsil eder. _context.Recipes yazınca Recipes tablosu sorgulanır.
     public DbSet<Recipe> Recipes => Set<Recipe>();
     public DbSet<Category> Categories => Set<Category>();
 
+    // Tabloların kuralları ve başlangıç verisi burada tanımlanır.
+    // Burada bir şey değişirse yeni bir migration oluşturmak gerekir.
+    // override: DbContext içindeki hazır metodun yerine bizimki çalışır.
     override protected void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder); // EF Core için gerekli olan temel yapılandırmayı çağırır.
 
+        // Çoka çok ilişki: bir tarifin çok kategorisi, bir kategorinin çok tarifi vardır.
+        // UsingEntity: aradaki tablo olarak RecipeCategory kullanılır.
         modelBuilder.Entity<Recipe>()
             .HasMany(r => r.Categories)
             .WithMany(c=> c.Recipes)
             .UsingEntity<RecipeCategory>();
         
+        // IsUnique: aynı Url iki kez kaydedilemez. Böylece bir adres tek bir tarifi ya da kategoriyi gösterir.
+        // HasIndex: Url'si tam bilinen kaydı bulmayı da hızlandırır (GetByUrl gibi).
         modelBuilder.Entity<Recipe>().HasIndex(r => r.Url).IsUnique();
         modelBuilder.Entity<Category>().HasIndex(c => c.Url).IsUnique();
 
+        // HasData (seed verisi): tablo boş kalmasın diye migration ile eklenen başlangıç kayıtları.
+        // Id'ler burada elle yazılır, çünkü EF Core kayıtları Id'lerinden tanır.
         modelBuilder.Entity<Category>().HasData(
             new Category { Id = 1, Name = "Çorba", Url = "corba" },
             new Category { Id = 2, Name = "Ana Yemek", Url = "ana-yemek" },
@@ -34,6 +47,8 @@ public class RecipeDbContext : DbContext
             new Category { Id = 6, Name = "İçecek", Url = "icecek" }
         );
 
+        // Örnek tarifler. Instructions içindeki \n satır sonudur, her satır bir adımdır.
+        // Tarihler sabittir. DateTime.Now yazılsaydı değer her seferinde değişir, EF Core sürekli yeni migration isterdi.
         modelBuilder.Entity<Recipe>().HasData(
             new Recipe
             {
@@ -141,6 +156,7 @@ public class RecipeDbContext : DbContext
             }
         );
 
+        // Tarif ve kategori eşleşmeleri. İlk satır: 1 numaralı tarif (Mercimek Çorbası), 1 numaralı kategoride (Çorba).
         modelBuilder.Entity<RecipeCategory>().HasData(
             new RecipeCategory { RecipeId = 1, CategoryId = 1 },
             new RecipeCategory { RecipeId = 2, CategoryId = 1 },
@@ -149,6 +165,7 @@ public class RecipeDbContext : DbContext
             new RecipeCategory { RecipeId = 5, CategoryId = 3 },
             new RecipeCategory { RecipeId = 6, CategoryId = 4 },
             new RecipeCategory { RecipeId = 7, CategoryId = 4 },
+            // Menemen iki kategoride birden: Ana Yemek ve Kahvaltı.
             new RecipeCategory { RecipeId = 8, CategoryId = 2 },
             new RecipeCategory { RecipeId = 8, CategoryId = 5 }
         );

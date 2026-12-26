@@ -3,8 +3,13 @@ using RecipeBook.Data.Concrete;
 
 namespace RecipeBook.Data.Abstract;
 
+// Tariflerle ilgili metotların listesi. Kodları EFRecipeRepository içindedir.
 public interface IRecipeRepository
 {
+    // İstenen sayfadaki tarifleri getirir.
+    // category: kategorinin Url değeri, search: aranan kelime. İkisi de null olabilir, o zaman filtre uygulanmaz.
+    // page: kaçıncı sayfa, pageSize: bir sayfada kaç tarif olduğu.
     List<Recipe> GetRecipes(string? category, string? search, int page, int pageSize);
+    // Aynı filtreye uyan toplam tarif sayısını verir. Kaç sayfa olacağı bu sayıdan hesaplanır.
     int GetRecipesCount(string? category, string? search);
 }
