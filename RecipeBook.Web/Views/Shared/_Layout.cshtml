@@ -10,13 +10,17 @@
 <body>
     <header class="site-header">
         <div class="container site-header__inner">
-            <a class="brand" asp-controller="Recipe" asp-action="Index">
+            <a class="brand" href="~/">
                 <img src="~/img/logo.svg" alt="" width="36" height="36" />
                 Tarif Defteri
             </a>
-            <nav class="site-nav" aria-label="Ana menü">
-                <a asp-controller="Recipe" asp-action="Index">Tarifler</a>
-            </nav>
+            @* Arama her zaman bütün tariflerde yapılır, sonuç kategori menüsünden daraltılır. *@
+            <form class="search" role="search" method="get"
+                  asp-controller="Recipe" asp-action="Index" asp-route-category="">
+                <input type="search" name="q" value="@Context.Request.Query["q"]"
+                       placeholder="Tarif ara" aria-label="Tarif adı" />
+                <button class="button" type="submit">Ara</button>
+            </form>
         </div>
     </header>
 

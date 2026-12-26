@@ -1,0 +1,18 @@
+@model List<CategoryMenuItemViewModel>
+@{
+    // Kategori değişince arama kaybolmasın diye linklere eklenir.
+    var search = Context.Request.Query["q"].ToString();
+    var q = search == "" ? null : search;
+    var allSelected = !Model.Any(c => c.IsSelected);
+}
+
+<nav class="category-menu" aria-label="Kategoriler">
+    <a asp-controller="Recipe" asp-action="Index" asp-route-category="" asp-route-q="@q"
+       aria-current="@(allSelected ? "page" : null)">Tümü</a>
+    @foreach (var category in Model)
+    {
+        <a class="tone-@category.Url"
+           asp-controller="Recipe" asp-action="Index" asp-route-category="@category.Url" asp-route-q="@q"
+           aria-current="@(category.IsSelected ? "page" : null)">@category.Name</a>
+    }
+</nav>

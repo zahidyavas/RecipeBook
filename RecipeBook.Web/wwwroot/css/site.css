@@ -73,6 +73,7 @@ a { color: var(--primary); }
   justify-content: space-between;
   gap: 16px;
   min-height: 68px;
+  padding-block: 12px;
 }
 
 .brand {
@@ -84,14 +85,23 @@ a { color: var(--primary); }
   text-decoration: none;
 }
 
-.site-nav a {
-  padding: 10px 4px;
-  color: var(--ink-soft);
-  font-weight: 500;
-  text-decoration: none;
+.search {
+  display: flex;
+  gap: 8px;
+  flex: 0 1 380px;
 }
 
-.site-nav a:hover { color: var(--primary); }
+.search input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  padding-inline: 14px;
+  background: var(--page);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--ink);
+  font: inherit;
+}
 
 .site-main {
   flex: 1;
@@ -105,11 +115,74 @@ a { color: var(--primary); }
   font-size: 0.875rem;
 }
 
+/* --- Kategori menüsü --- */
+.recipe-layout {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  align-items: start;
+  gap: 32px;
+}
+
+.category-menu {
+  display: grid;
+  gap: 4px;
+}
+
+.category-menu a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding-inline: 14px;
+  border-radius: 10px;
+  color: var(--ink);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+/* Noktanın rengi kartlardaki kategori rengiyle aynıdır. */
+.category-menu a::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--tone, var(--ink-soft));
+}
+
+.category-menu a:hover { background: var(--surface); }
+
+.category-menu a[aria-current="page"] {
+  background: var(--tone, var(--primary));
+  color: #fff;
+}
+
+.category-menu a[aria-current="page"]::before { background: #fff; }
+
+/* Dar ekranda menü listenin üstüne geçer, arama kutusu alt satıra iner. */
+@media (max-width: 760px) {
+  .recipe-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .category-menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .category-menu a { border: 1px solid var(--line); background: var(--surface); }
+
+  .site-header__inner { flex-wrap: wrap; }
+  .search { flex-basis: 100%; }
+}
+
 /* --- Tarif listesi --- */
 .page-head {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
-  gap: 16px;
+  gap: 4px 16px;
   margin-bottom: 28px;
 }
 
@@ -118,7 +191,7 @@ a { color: var(--primary); }
 /* Sütun sayısı ekran genişliğine göre kendiliğinden değişir. */
 .recipe-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
   gap: 24px;
 }
 
@@ -252,10 +325,13 @@ a { color: var(--primary); }
   min-height: 44px;
   padding-inline: 20px;
   background: var(--primary);
+  border: 0;
   border-radius: 10px;
   color: #fff;
+  font-family: inherit;
+  font-size: 1rem;
   font-weight: 600;
   text-decoration: none;
 }
 
-.button:hover { background: #143672; }
+.button:hover { background: #143672; cursor: pointer; }
