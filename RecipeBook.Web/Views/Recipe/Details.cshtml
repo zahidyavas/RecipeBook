@@ -1,0 +1,57 @@
+@model RecipeDetailViewModel
+@{
+    ViewData["Title"] = Model.Name;
+
+    // Sayfanın rengi ve simgesi ilk kategoriden gelir (site.css içindeki .tone-... sınıfları).
+    var tone = Model.Categories.FirstOrDefault()?.Url ?? "diger";
+}
+
+<article class="recipe tone-@tone">
+    <header class="recipe__head">
+        <div class="recipe__cover" aria-hidden="true">
+            <svg class="recipe-card__icon"><use href="@Url.Content("~/img/categories.svg")#@tone"></use></svg>
+        </div>
+        <div class="recipe__intro">
+            <p class="recipe__categories">
+                @foreach (var category in Model.Categories)
+                {
+                    <a asp-action="Index" asp-route-category="@category.Url">@category.Name</a>
+                }
+            </p>
+            <h1>@Model.Name</h1>
+            @if (!string.IsNullOrWhiteSpace(Model.Description))
+            {
+                <p>@Model.Description</p>
+            }
+        </div>
+    </header>
+
+    <dl class="recipe__facts">
+        <div><dt>Hazırlık</dt><dd>@Model.PrepMinutes dk</dd></div>
+        <div><dt>Pişirme</dt><dd>@(Model.CookMinutes == 0 ? "Yok" : $"{Model.CookMinutes} dk")</dd></div>
+        <div><dt>Toplam</dt><dd>@Model.TotalMinutes dk</dd></div>
+        <div><dt>Porsiyon</dt><dd>@Model.Servings kişilik</dd></div>
+        <div><dt>Zorluk</dt><dd><partial name="_Difficulty" model="Model.Difficulty" /></dd></div>
+    </dl>
+
+    <div class="recipe__body">
+        <section>
+            <h2>Malzemeler</h2>
+            <ul class="ingredients">
+                @foreach (var ingredient in Model.Ingredients)
+                {
+                    <li><span>@ingredient.Name</span><span>@ingredient.Amount</span></li>
+                }
+            </ul>
+        </section>
+        <section>
+            <h2>Yapılışı</h2>
+            <ol class="steps">
+                @foreach (var step in Model.Steps)
+                {
+                    <li>@step</li>
+                }
+            </ol>
+        </section>
+    </div>
+</article>

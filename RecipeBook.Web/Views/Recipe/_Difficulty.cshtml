@@ -1,0 +1,21 @@
+@model string
+@{
+    // Enum adları İngilizce, ekranda Türkçe karşılıkları görünür.
+    var (level, difficulty) = Model switch
+    {
+        "Easy" => (1, "Kolay"),
+        "Medium" => (2, "Orta"),
+        "Hard" => (3, "Zor"),
+        _ => (0, Model)
+    };
+}
+
+<span class="difficulty">
+    <span class="difficulty__dots" aria-hidden="true">
+        @for (int i = 1; i <= 3; i++)
+        {
+            <i class="@(i <= level ? "on" : null)"></i>
+        }
+    </span>
+    @difficulty
+</span>

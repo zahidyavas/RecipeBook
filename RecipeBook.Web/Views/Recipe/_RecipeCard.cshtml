@@ -12,15 +12,6 @@
         "İçecek" => "icecek",
         _ => "diger"
     };
-
-    // Enum adları İngilizce, ekranda Türkçe karşılıkları görünür.
-    var (level, difficulty) = Model.Difficulty switch
-    {
-        "Easy" => (1, "Kolay"),
-        "Medium" => (2, "Orta"),
-        "Hard" => (3, "Zor"),
-        _ => (0, Model.Difficulty)
-    };
 }
 
 <article class="recipe-card tone-@tone">
@@ -30,20 +21,12 @@
 
     <div class="recipe-card__body">
         <p class="recipe-card__categories">@string.Join(" · ", Model.Categories)</p>
-        <h2>@Model.Name</h2>
+        <h2><a asp-controller="Recipe" asp-action="Details" asp-route-url="@Model.Url">@Model.Name</a></h2>
         <p class="recipe-card__description">@Model.Description</p>
     </div>
 
     <div class="recipe-card__meta">
         <span>@Model.TotalMinutes dk</span>
-        <span class="difficulty">
-            <span class="difficulty__dots" aria-hidden="true">
-                @for (int i = 1; i <= 3; i++)
-                {
-                    <i class="@(i <= level ? "on" : null)"></i>
-                }
-            </span>
-            @difficulty
-        </span>
+        <partial name="_Difficulty" model="Model.Difficulty" />
     </div>
 </article>
