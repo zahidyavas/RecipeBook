@@ -77,9 +77,9 @@ namespace RecipeBook.Web.Controllers
             return View(model);
         }
 
-        public IActionResult Details(string Url)
+        public IActionResult Details(string url)
         {
-            var recipe = _recipeRepository.GetByUrl(Url);
+            var recipe = _recipeRepository.GetByUrl(url);
             if(recipe == null)
             {
                 return NotFound();
