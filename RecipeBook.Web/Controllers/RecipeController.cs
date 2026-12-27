@@ -1,5 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using RecipeBook.Data.Abstract;
+using RecipeBook.Data.Helpers;
+using RecipeBook.Data.Concrete;
 using RecipeBook.Web.Models;
 
 namespace RecipeBook.Web.Controllers
@@ -112,6 +114,65 @@ namespace RecipeBook.Web.Controllers
                     .ToList()
             };
             return View(model);
+        }
+
+        [HttpGet] // Tarifi ekleme formunu gösterir. /Recipe/Create adresiyle açılır.
+        public IActionResult Create()
+        {
+            var form = new RecipeFormViewModel
+            {
+                CategoryOptions = _categoryRepository.GetAll()
+                    .Select(c => new CategoryOptionViewModel
+                    {
+                        Id = c.Id,
+                        Name = c.Name
+                    })
+                    .ToList()
+            };
+            return View(form);
+        }
+
+        [HttpPost] // Form gönderildiğinde çalışır. Model binding: form alanlarını RecipeFormViewModel'e doldurur.
+        [ValidateAntiForgeryToken]
+        public IActionResult Create(RecipeFormViewModel form)
+        {
+            // Ad yalnızca "!!!" gibi işaretlerden oluşuyorsa adres üretilemez.
+            if(ModelState.IsValid && SlugHelper.Create(form.Name) == "")
+            {
+                ModelState.AddModelError("Name", "Tarif adında en az bir harf ya da rakam bulunmalıdır.");
+            }
+
+            // Hata varsa hiçbir şey kaydedilmez, form girilenlerle birlikte yeniden gösterilir.
+            if(!ModelState.IsValid)
+            {
+                form.CategoryOptions = _categoryRepository.GetAll()
+                    .Select(c => new CategoryOptionViewModel
+                    {
+                        Id = c.Id,
+                        Name = c.Name
+                    })
+                    .ToList();
+                return View(form);
+            }
+
+            var recipe = new Recipe
+            {
+                Name = form.Name.Trim(),
+                Description = form.Description,
+                Instructions = form.Instructions,
+                // .Value: int? içindeki sayıyı verir. Doğrulama geçtiği için boş olamaz.
+                PrepMinutes = form.PrepMinutes!.Value,
+                CookMinutes = form.CookMinutes!.Value,
+                Servings = form.Servings!.Value,
+                Difficulty = form.Difficulty!.Value,
+                Categories = _categoryRepository.GetByIds(form.CategoryIds),
+                CreatedAt = DateTime.Now
+            };
+            _recipeRepository.Create(recipe);
+
+            // TempData: bir sonraki sayfada bir kez okunur, sonra kaybolur.
+            TempData["Message"] = "Tarif kaydedildi.";
+            return RedirectToAction("Details", new { url = recipe.Url });
         }
     }
 }
