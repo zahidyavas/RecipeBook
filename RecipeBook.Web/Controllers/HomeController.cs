@@ -16,4 +16,11 @@ public class HomeController : Controller
         // ?? : soldaki değer null ise sağdakini kullan.
         return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
     }
+
+    // Bulunamayan sayfalarda (404) Program.cs içindeki UseStatusCodePagesWithReExecute bu action'ı çalıştırır.
+    // id: hata kodu, örneğin 404.
+    public IActionResult Status(int id)
+    {
+        return View(id);
+    }
 }

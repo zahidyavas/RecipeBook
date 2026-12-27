@@ -36,6 +36,10 @@ if (!app.Environment.IsDevelopment())
 
 // http:// ile gelen isteği https:// adresine yönlendirir.
 app.UseHttpsRedirection();
+
+// 404 gibi boş cevapların yerine /Home/Status/404 sayfasını gösterir. {0} yerine hata kodu gelir.
+app.UseStatusCodePagesWithReExecute("/Home/Status/{0}");
+
 // Gelen adresin hangi route'a uyduğunu bulur.
 app.UseRouting();
 

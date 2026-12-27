@@ -1,0 +1,19 @@
+@model int
+@{
+    var notFound = Model == 404;
+    var title = notFound ? "Sayfa bulunamadı" : "İstek tamamlanamadı";
+    ViewData["Title"] = title;
+}
+
+<div class="empty">
+    <h1>@title</h1>
+    @if (notFound)
+    {
+        <p>Aradığınız tarif ya da sayfa yok. Adres yanlış yazılmış ya da tarif silinmiş olabilir.</p>
+    }
+    else
+    {
+        <p>Bir sorun oluştu (hata kodu: @Model). Geri dönüp yeniden deneyin.</p>
+    }
+    <a class="button" asp-controller="Recipe" asp-action="Index" asp-route-category="">Tariflere dön</a>
+</div>
