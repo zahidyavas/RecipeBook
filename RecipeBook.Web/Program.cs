@@ -8,7 +8,13 @@ var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 // Controller ve View'ların çalışması için gereken servisler.
-builder.Services.AddControllersWithViews();
+builder.Services.AddControllersWithViews(options =>
+{
+    // Sayı kutusuna harf yazılması gibi durumlarda çıkan hazır İngilizce mesajların Türkçesi.
+    var messages = options.ModelBindingMessageProvider;
+    messages.SetAttemptedValueIsInvalidAccessor((value, field) => $"\"{value}\" geçerli bir değer değil.");
+    messages.SetValueIsInvalidAccessor(value => $"\"{value}\" geçerli bir değer değil.");
+});
 
 // Veritabanı: SQLite kullanılır, bağlantı cümlesi appsettings.Development.json içinden okunur.
 // MigrationsAssembly: migration dosyaları Data projesinde değil, Web projesinde durur.
