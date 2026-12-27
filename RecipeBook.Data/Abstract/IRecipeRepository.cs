@@ -12,4 +12,6 @@ public interface IRecipeRepository
     List<Recipe> GetRecipes(string? category, string? search, int page, int pageSize);
     // Aynı filtreye uyan toplam tarif sayısını verir. Kaç sayfa olacağı bu sayıdan hesaplanır.
     int GetRecipesCount(string? category, string? search);
+    // Adresteki parçaya göre tek tarif getirir, bulamazsa null döner. Detay sayfası kullanır.
+    Recipe? GetByUrl(string url);
 }

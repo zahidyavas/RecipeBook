@@ -40,6 +40,20 @@ public class EFRecipeRepository : IRecipeRepository
         // Count: tarifleri getirmez, veritabanına yalnızca saydırır.
         return FilterRecipes(category, search).Count();
     }
+    
+    // Tek bir tarifi kategorileri ve malzemeleriyle birlikte getirir.
+    public Recipe? GetByUrl(string url)
+    {
+        return _context.Recipes
+            .Include(r => r.Categories)
+            // Malzeme satırları SortOrder sırasıyla gelir.
+            .Include(r => r.RecipeIngredients.OrderBy(ri => ri.SortOrder))
+                // ThenInclude: her satırın bağlı olduğu malzemeyi (adını) de yükler.
+                .ThenInclude(ri => ri.Ingredient)
+            // Kategoriler ve malzemeler ayrı sorgularla çekilir, satırlar birbiriyle çarpılmaz.
+            .AsSplitQuery()
+            .FirstOrDefault(r => r.Url == url);
+    }
 
     // Ortak filtre. Liste ve sayı aynı filtreyi kullansın diye tek yerdedir.
     // private: yalnızca bu sınıfın içinden çağrılabilir.
