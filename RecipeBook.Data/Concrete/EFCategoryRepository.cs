@@ -26,4 +26,10 @@ public class EFCategoryRepository : ICategoryRepository
         // FirstOrDefault: koşula uyan ilk kaydı getirir, hiç kayıt yoksa hata vermez, null döner.
         return _context.Categories.FirstOrDefault(c => c.Url == url);
     }
+
+    public List<Category> GetByIds(List<int> ids)
+    {
+        // Contains: Id'si listede olan kategoriler kalır.
+        return _context.Categories.Where(c => ids.Contains(c.Id)).ToList();
+    }
 }

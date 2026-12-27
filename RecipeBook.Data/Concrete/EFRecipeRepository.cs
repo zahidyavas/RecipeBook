@@ -82,4 +82,29 @@ public class EFRecipeRepository : IRecipeRepository
         // Sorgu burada hâlâ çalışmadı. Çağıran metot ToList ya da Count ile çalıştırır.
         return query;
     }
+
+    public void Create(Recipe recipe)
+    {
+        recipe.Url = CreateUniqueUrl(recipe.Name);
+        // Add yalnızca "bunu ekleyeceğim" der, veritabanına SaveChanges yazar.
+        _context.Recipes.Add(recipe);
+        _context.SaveChanges();
+    }
+
+    // Addan adres üretir. Adres doluysa sonuna numara ekler: mercimek-corbasi, mercimek-corbasi-2...
+    private string CreateUniqueUrl(string name)
+    {
+        string baseUrl = SlugHelper.Create(name);
+        string url = baseUrl;
+        int number = 2;
+
+        // Bu adreste tarif olduğu sürece bir sonraki numarayı dener.
+        while (_context.Recipes.Any(r => r.Url == url))
+        {
+            url = $"{baseUrl}-{number}";
+            number++;
+        }
+
+        return url;
+    }
 }

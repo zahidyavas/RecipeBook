@@ -11,4 +11,7 @@ public interface ICategoryRepository
     List<Category> GetAll();
     // Adresteki parçaya (örneğin "corba") göre tek kategori getirir.
     Category? GetByUrl(string url); // buradaki soru işareti, bu metodun null dönebileceğini ifade eder. Yani, eğer verilen URL ile eşleşen bir kategori bulunamazsa, metod null dönebilir.
+
+    // Verilen Id'lere sahip kategorileri getirir. Formda işaretlenen kutular için kullanılır.
+    List<Category> GetByIds(List<int> ids);
 }
