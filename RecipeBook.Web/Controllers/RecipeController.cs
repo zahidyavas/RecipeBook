@@ -76,5 +76,42 @@ namespace RecipeBook.Web.Controllers
             // Views/Recipe/Index.cshtml dosyasını bu modelle açar.
             return View(model);
         }
+
+        public IActionResult Details(string Url)
+        {
+            var recipe = _recipeRepository.GetByUrl(Url);
+            if(recipe == null)
+            {
+                return NotFound();
+            }
+
+            var model = new RecipeDetailViewModel
+            {
+                Name = recipe.Name,
+                Description = recipe.Description,
+                PrepMinutes = recipe.PrepMinutes,
+                CookMinutes = recipe.CookMinutes,
+                Servings = recipe.Servings,
+                Difficulty = recipe.Difficulty.ToString(),
+                Categories = recipe.Categories
+                    .Select(c => new CategoryViewModel
+                    {
+                        Name = c.Name,
+                        Url = c.Url
+                    })
+                    .ToList(),
+                Ingredients = recipe.RecipeIngredients
+                    .Select(i => new RecipeIngredientViewModel
+                    {
+                        Name = i.Ingredient.Name,
+                        Amount = i.Amount
+                    })
+                    .ToList(),
+                Steps = recipe.Instructions
+                    .Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+                    .ToList()
+            };
+            return View(model);
+        }
     }
 }

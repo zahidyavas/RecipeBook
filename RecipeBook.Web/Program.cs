@@ -54,6 +54,13 @@ app.MapControllerRoute(
     defaults: new { controller = "Recipe", action = "Index" })
     .WithStaticAssets();
 
+// Tarif detayı: /tarif/mercimek-corbasi -> RecipeController.Details
+app.MapControllerRoute(
+    name: "recipe_detail",
+    pattern: "tarif/{url}",
+    defaults: new { controller = "Recipe", action = "Details" })
+    .WithStaticAssets();
+
 // Genel kural: /Controller/Action/Id. Yazılmayan parçalar için = işaretinden sonraki değer kullanılır.
 // Bu yüzden / adresi de RecipeController.Index'i açar.
 app.MapControllerRoute(
