@@ -16,6 +16,7 @@ public class RecipeDbContext : DbContext
     // DbSet: bir tabloyu temsil eder. _context.Recipes yazınca Recipes tablosu sorgulanır.
     public DbSet<Recipe> Recipes => Set<Recipe>();
     public DbSet<Category> Categories => Set<Category>();
+    public DbSet<Ingredient> Ingredients => Set<Ingredient>();
 
     // Tabloların kuralları ve başlangıç verisi burada tanımlanır.
     // Burada bir şey değişirse yeni bir migration oluşturmak gerekir.
@@ -35,6 +36,10 @@ public class RecipeDbContext : DbContext
         // HasIndex: Url'si tam bilinen kaydı bulmayı da hızlandırır (GetByUrl gibi).
         modelBuilder.Entity<Recipe>().HasIndex(r => r.Url).IsUnique();
         modelBuilder.Entity<Category>().HasIndex(c => c.Url).IsUnique();
+        // Anahtar iki sütundan oluşur: aynı malzeme bir tarifte yalnızca bir kez bulunabilir.
+        modelBuilder.Entity<RecipeIngredient>().HasKey(ri => new { ri.RecipeId, ri.IngredientId });
+        // Aynı malzeme Ingredients tablosuna iki kez eklenemez.
+        modelBuilder.Entity<Ingredient>().HasIndex(i => i.Name).IsUnique();
 
         // HasData (seed verisi): tablo boş kalmasın diye migration ile eklenen başlangıç kayıtları.
         // Id'ler burada elle yazılır, çünkü EF Core kayıtları Id'lerinden tanır.

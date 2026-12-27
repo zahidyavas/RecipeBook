@@ -28,4 +28,6 @@ public class Recipe
     // Zorluk: Easy, Medium ya da Hard.
     // enum, Difficulty sınıfının içinde olduğu için türün adı Difficulty.DifficultyLevel yazılır.
     public Difficulty.DifficultyLevel Difficulty { get; set; }
+    // Tarifin malzemeleri, miktarları ve sıralarıyla birlikte.
+    public List<RecipeIngredient> RecipeIngredients { get; set; } = new List<RecipeIngredient>();
 }
