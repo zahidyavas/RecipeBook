@@ -15,7 +15,7 @@ partial class RecipeDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261222174356_UpdatedSeedData";
+    public override string LastMigrationId => "20261227135052_AddIngredients";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -79,6 +79,136 @@ partial class RecipeDbContextModelSnapshot : ModelSnapshot
                         Id = 6,
                         Name = "İçecek",
                         Url = "icecek"
+                    });
+            });
+
+        modelBuilder.Entity("RecipeBook.Data.Concrete.Ingredient", b =>
+            {
+                b.Property<int>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("INTEGER");
+
+                b.Property<string>("Name")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
+
+                b.HasKey("Id");
+
+                b.HasIndex("Name")
+                    .IsUnique();
+
+                b.ToTable("Ingredients");
+
+                b.HasData(
+                    new
+                    {
+                        Id = 1,
+                        Name = "kırmızı mercimek"
+                    },
+                    new
+                    {
+                        Id = 2,
+                        Name = "soğan"
+                    },
+                    new
+                    {
+                        Id = 3,
+                        Name = "su"
+                    },
+                    new
+                    {
+                        Id = 4,
+                        Name = "tuz"
+                    },
+                    new
+                    {
+                        Id = 5,
+                        Name = "ince bulgur"
+                    },
+                    new
+                    {
+                        Id = 6,
+                        Name = "domates salçası"
+                    },
+                    new
+                    {
+                        Id = 7,
+                        Name = "nane"
+                    },
+                    new
+                    {
+                        Id = 8,
+                        Name = "patlıcan"
+                    },
+                    new
+                    {
+                        Id = 9,
+                        Name = "kıyma"
+                    },
+                    new
+                    {
+                        Id = 10,
+                        Name = "domates"
+                    },
+                    new
+                    {
+                        Id = 11,
+                        Name = "sivri biber"
+                    },
+                    new
+                    {
+                        Id = 12,
+                        Name = "sıvı yağ"
+                    },
+                    new
+                    {
+                        Id = 13,
+                        Name = "un"
+                    },
+                    new
+                    {
+                        Id = 14,
+                        Name = "yumurta"
+                    },
+                    new
+                    {
+                        Id = 15,
+                        Name = "yoğurt"
+                    },
+                    new
+                    {
+                        Id = 16,
+                        Name = "salatalık"
+                    },
+                    new
+                    {
+                        Id = 17,
+                        Name = "zeytinyağı"
+                    },
+                    new
+                    {
+                        Id = 18,
+                        Name = "limon suyu"
+                    },
+                    new
+                    {
+                        Id = 19,
+                        Name = "irmik"
+                    },
+                    new
+                    {
+                        Id = 20,
+                        Name = "toz şeker"
+                    },
+                    new
+                    {
+                        Id = 21,
+                        Name = "süt"
+                    },
+                    new
+                    {
+                        Id = 22,
+                        Name = "pirinç"
                     });
             });
 
@@ -294,6 +424,324 @@ partial class RecipeDbContextModelSnapshot : ModelSnapshot
                     });
             });
 
+        modelBuilder.Entity("RecipeBook.Data.Concrete.RecipeIngredient", b =>
+            {
+                b.Property<int>("RecipeId")
+                    .HasColumnType("INTEGER");
+
+                b.Property<int>("IngredientId")
+                    .HasColumnType("INTEGER");
+
+                b.Property<string>("Amount")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
+
+                b.Property<int>("SortOrder")
+                    .HasColumnType("INTEGER");
+
+                b.HasKey("RecipeId", "IngredientId");
+
+                b.HasIndex("IngredientId");
+
+                b.ToTable("RecipeIngredients");
+
+                b.HasData(
+                    new
+                    {
+                        RecipeId = 1,
+                        IngredientId = 1,
+                        Amount = "1 su bardağı",
+                        SortOrder = 1
+                    },
+                    new
+                    {
+                        RecipeId = 1,
+                        IngredientId = 2,
+                        Amount = "1 adet",
+                        SortOrder = 2
+                    },
+                    new
+                    {
+                        RecipeId = 1,
+                        IngredientId = 3,
+                        Amount = "6 su bardağı",
+                        SortOrder = 3
+                    },
+                    new
+                    {
+                        RecipeId = 1,
+                        IngredientId = 4,
+                        Amount = "1 tatlı kaşığı",
+                        SortOrder = 4
+                    },
+                    new
+                    {
+                        RecipeId = 2,
+                        IngredientId = 1,
+                        Amount = "1 su bardağı",
+                        SortOrder = 1
+                    },
+                    new
+                    {
+                        RecipeId = 2,
+                        IngredientId = 5,
+                        Amount = "yarım çay bardağı",
+                        SortOrder = 2
+                    },
+                    new
+                    {
+                        RecipeId = 2,
+                        IngredientId = 2,
+                        Amount = "1 adet",
+                        SortOrder = 3
+                    },
+                    new
+                    {
+                        RecipeId = 2,
+                        IngredientId = 6,
+                        Amount = "1 yemek kaşığı",
+                        SortOrder = 4
+                    },
+                    new
+                    {
+                        RecipeId = 2,
+                        IngredientId = 3,
+                        Amount = "7 su bardağı",
+                        SortOrder = 5
+                    },
+                    new
+                    {
+                        RecipeId = 2,
+                        IngredientId = 7,
+                        Amount = "1 tatlı kaşığı",
+                        SortOrder = 6
+                    },
+                    new
+                    {
+                        RecipeId = 2,
+                        IngredientId = 4,
+                        Amount = "1 tatlı kaşığı",
+                        SortOrder = 7
+                    },
+                    new
+                    {
+                        RecipeId = 3,
+                        IngredientId = 8,
+                        Amount = "4 adet",
+                        SortOrder = 1
+                    },
+                    new
+                    {
+                        RecipeId = 3,
+                        IngredientId = 9,
+                        Amount = "250 gr",
+                        SortOrder = 2
+                    },
+                    new
+                    {
+                        RecipeId = 3,
+                        IngredientId = 2,
+                        Amount = "1 adet",
+                        SortOrder = 3
+                    },
+                    new
+                    {
+                        RecipeId = 3,
+                        IngredientId = 10,
+                        Amount = "2 adet",
+                        SortOrder = 4
+                    },
+                    new
+                    {
+                        RecipeId = 3,
+                        IngredientId = 12,
+                        Amount = "1 çay bardağı",
+                        SortOrder = 5
+                    },
+                    new
+                    {
+                        RecipeId = 3,
+                        IngredientId = 4,
+                        Amount = "1 çay kaşığı",
+                        SortOrder = 6
+                    },
+                    new
+                    {
+                        RecipeId = 4,
+                        IngredientId = 13,
+                        Amount = "3 su bardağı",
+                        SortOrder = 1
+                    },
+                    new
+                    {
+                        RecipeId = 4,
+                        IngredientId = 14,
+                        Amount = "1 adet",
+                        SortOrder = 2
+                    },
+                    new
+                    {
+                        RecipeId = 4,
+                        IngredientId = 3,
+                        Amount = "yarım su bardağı",
+                        SortOrder = 3
+                    },
+                    new
+                    {
+                        RecipeId = 4,
+                        IngredientId = 9,
+                        Amount = "200 gr",
+                        SortOrder = 4
+                    },
+                    new
+                    {
+                        RecipeId = 4,
+                        IngredientId = 2,
+                        Amount = "1 adet",
+                        SortOrder = 5
+                    },
+                    new
+                    {
+                        RecipeId = 4,
+                        IngredientId = 15,
+                        Amount = "2 su bardağı",
+                        SortOrder = 6
+                    },
+                    new
+                    {
+                        RecipeId = 4,
+                        IngredientId = 4,
+                        Amount = "1 tatlı kaşığı",
+                        SortOrder = 7
+                    },
+                    new
+                    {
+                        RecipeId = 5,
+                        IngredientId = 10,
+                        Amount = "3 adet",
+                        SortOrder = 1
+                    },
+                    new
+                    {
+                        RecipeId = 5,
+                        IngredientId = 16,
+                        Amount = "2 adet",
+                        SortOrder = 2
+                    },
+                    new
+                    {
+                        RecipeId = 5,
+                        IngredientId = 11,
+                        Amount = "2 adet",
+                        SortOrder = 3
+                    },
+                    new
+                    {
+                        RecipeId = 5,
+                        IngredientId = 2,
+                        Amount = "1 adet",
+                        SortOrder = 4
+                    },
+                    new
+                    {
+                        RecipeId = 5,
+                        IngredientId = 17,
+                        Amount = "3 yemek kaşığı",
+                        SortOrder = 5
+                    },
+                    new
+                    {
+                        RecipeId = 5,
+                        IngredientId = 18,
+                        Amount = "2 yemek kaşığı",
+                        SortOrder = 6
+                    },
+                    new
+                    {
+                        RecipeId = 5,
+                        IngredientId = 4,
+                        Amount = "göz kararı",
+                        SortOrder = 7
+                    },
+                    new
+                    {
+                        RecipeId = 6,
+                        IngredientId = 19,
+                        Amount = "1 su bardağı",
+                        SortOrder = 1
+                    },
+                    new
+                    {
+                        RecipeId = 6,
+                        IngredientId = 20,
+                        Amount = "1 su bardağı",
+                        SortOrder = 2
+                    },
+                    new
+                    {
+                        RecipeId = 6,
+                        IngredientId = 3,
+                        Amount = "2 su bardağı",
+                        SortOrder = 3
+                    },
+                    new
+                    {
+                        RecipeId = 7,
+                        IngredientId = 21,
+                        Amount = "1 litre",
+                        SortOrder = 1
+                    },
+                    new
+                    {
+                        RecipeId = 7,
+                        IngredientId = 22,
+                        Amount = "1 çay bardağı",
+                        SortOrder = 2
+                    },
+                    new
+                    {
+                        RecipeId = 7,
+                        IngredientId = 20,
+                        Amount = "1 su bardağı",
+                        SortOrder = 3
+                    },
+                    new
+                    {
+                        RecipeId = 8,
+                        IngredientId = 10,
+                        Amount = "4 adet",
+                        SortOrder = 1
+                    },
+                    new
+                    {
+                        RecipeId = 8,
+                        IngredientId = 11,
+                        Amount = "3 adet",
+                        SortOrder = 2
+                    },
+                    new
+                    {
+                        RecipeId = 8,
+                        IngredientId = 14,
+                        Amount = "3 adet",
+                        SortOrder = 3
+                    },
+                    new
+                    {
+                        RecipeId = 8,
+                        IngredientId = 12,
+                        Amount = "2 yemek kaşığı",
+                        SortOrder = 4
+                    },
+                    new
+                    {
+                        RecipeId = 8,
+                        IngredientId = 4,
+                        Amount = "göz kararı",
+                        SortOrder = 5
+                    });
+            });
+
         modelBuilder.Entity("RecipeBook.Data.Concrete.RecipeCategory", b =>
             {
                 b.HasOne("RecipeBook.Data.Concrete.Category", null)
@@ -307,6 +755,35 @@ partial class RecipeDbContextModelSnapshot : ModelSnapshot
                     .HasForeignKey("RecipeId")
                     .OnDelete(DeleteBehavior.Cascade)
                     .IsRequired();
+            });
+
+        modelBuilder.Entity("RecipeBook.Data.Concrete.RecipeIngredient", b =>
+            {
+                b.HasOne("RecipeBook.Data.Concrete.Ingredient", "Ingredient")
+                    .WithMany("RecipeIngredients")
+                    .HasForeignKey("IngredientId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.HasOne("RecipeBook.Data.Concrete.Recipe", "Recipe")
+                    .WithMany("RecipeIngredients")
+                    .HasForeignKey("RecipeId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.Navigation("Ingredient");
+
+                b.Navigation("Recipe");
+            });
+
+        modelBuilder.Entity("RecipeBook.Data.Concrete.Ingredient", b =>
+            {
+                b.Navigation("RecipeIngredients");
+            });
+
+        modelBuilder.Entity("RecipeBook.Data.Concrete.Recipe", b =>
+            {
+                b.Navigation("RecipeIngredients");
             });
 #pragma warning restore 612, 618
     }

@@ -17,6 +17,7 @@ public class RecipeDbContext : DbContext
     public DbSet<Recipe> Recipes => Set<Recipe>();
     public DbSet<Category> Categories => Set<Category>();
     public DbSet<Ingredient> Ingredients => Set<Ingredient>();
+    public DbSet<RecipeIngredient> RecipeIngredients => Set<RecipeIngredient>();
 
     // Tabloların kuralları ve başlangıç verisi burada tanımlanır.
     // Burada bir şey değişirse yeni bir migration oluşturmak gerekir.
@@ -173,6 +174,86 @@ public class RecipeDbContext : DbContext
             // Menemen iki kategoride birden: Ana Yemek ve Kahvaltı.
             new RecipeCategory { RecipeId = 8, CategoryId = 2 },
             new RecipeCategory { RecipeId = 8, CategoryId = 5 }
+        );
+
+        // Malzemeler. Her malzeme bir kez yazılır, tariflere aşağıdaki tabloyla bağlanır.
+        modelBuilder.Entity<Ingredient>().HasData(
+            new Ingredient { Id = 1, Name = "kırmızı mercimek" },
+            new Ingredient { Id = 2, Name = "soğan" },
+            new Ingredient { Id = 3, Name = "su" },
+            new Ingredient { Id = 4, Name = "tuz" },
+            new Ingredient { Id = 5, Name = "ince bulgur" },
+            new Ingredient { Id = 6, Name = "domates salçası" },
+            new Ingredient { Id = 7, Name = "nane" },
+            new Ingredient { Id = 8, Name = "patlıcan" },
+            new Ingredient { Id = 9, Name = "kıyma" },
+            new Ingredient { Id = 10, Name = "domates" },
+            new Ingredient { Id = 11, Name = "sivri biber" },
+            new Ingredient { Id = 12, Name = "sıvı yağ" },
+            new Ingredient { Id = 13, Name = "un" },
+            new Ingredient { Id = 14, Name = "yumurta" },
+            new Ingredient { Id = 15, Name = "yoğurt" },
+            new Ingredient { Id = 16, Name = "salatalık" },
+            new Ingredient { Id = 17, Name = "zeytinyağı" },
+            new Ingredient { Id = 18, Name = "limon suyu" },
+            new Ingredient { Id = 19, Name = "irmik" },
+            new Ingredient { Id = 20, Name = "toz şeker" },
+            new Ingredient { Id = 21, Name = "süt" },
+            new Ingredient { Id = 22, Name = "pirinç" }
+        );
+
+        // Hangi tarifte hangi malzemeden ne kadar var?
+        modelBuilder.Entity<RecipeIngredient>().HasData(
+            // Mercimek Çorbası
+            new RecipeIngredient { RecipeId = 1, IngredientId = 1, Amount = "1 su bardağı", SortOrder = 1 },
+            new RecipeIngredient { RecipeId = 1, IngredientId = 2, Amount = "1 adet", SortOrder = 2 },
+            new RecipeIngredient { RecipeId = 1, IngredientId = 3, Amount = "6 su bardağı", SortOrder = 3 },
+            new RecipeIngredient { RecipeId = 1, IngredientId = 4, Amount = "1 tatlı kaşığı", SortOrder = 4 },
+            // Ezo Gelin Çorbası
+            new RecipeIngredient { RecipeId = 2, IngredientId = 1, Amount = "1 su bardağı", SortOrder = 1 },
+            new RecipeIngredient { RecipeId = 2, IngredientId = 5, Amount = "yarım çay bardağı", SortOrder = 2 },
+            new RecipeIngredient { RecipeId = 2, IngredientId = 2, Amount = "1 adet", SortOrder = 3 },
+            new RecipeIngredient { RecipeId = 2, IngredientId = 6, Amount = "1 yemek kaşığı", SortOrder = 4 },
+            new RecipeIngredient { RecipeId = 2, IngredientId = 3, Amount = "7 su bardağı", SortOrder = 5 },
+            new RecipeIngredient { RecipeId = 2, IngredientId = 7, Amount = "1 tatlı kaşığı", SortOrder = 6 },
+            new RecipeIngredient { RecipeId = 2, IngredientId = 4, Amount = "1 tatlı kaşığı", SortOrder = 7 },
+            // Karnıyarık
+            new RecipeIngredient { RecipeId = 3, IngredientId = 8, Amount = "4 adet", SortOrder = 1 },
+            new RecipeIngredient { RecipeId = 3, IngredientId = 9, Amount = "250 gr", SortOrder = 2 },
+            new RecipeIngredient { RecipeId = 3, IngredientId = 2, Amount = "1 adet", SortOrder = 3 },
+            new RecipeIngredient { RecipeId = 3, IngredientId = 10, Amount = "2 adet", SortOrder = 4 },
+            new RecipeIngredient { RecipeId = 3, IngredientId = 12, Amount = "1 çay bardağı", SortOrder = 5 },
+            new RecipeIngredient { RecipeId = 3, IngredientId = 4, Amount = "1 çay kaşığı", SortOrder = 6 },
+            // Mantı
+            new RecipeIngredient { RecipeId = 4, IngredientId = 13, Amount = "3 su bardağı", SortOrder = 1 },
+            new RecipeIngredient { RecipeId = 4, IngredientId = 14, Amount = "1 adet", SortOrder = 2 },
+            new RecipeIngredient { RecipeId = 4, IngredientId = 3, Amount = "yarım su bardağı", SortOrder = 3 },
+            new RecipeIngredient { RecipeId = 4, IngredientId = 9, Amount = "200 gr", SortOrder = 4 },
+            new RecipeIngredient { RecipeId = 4, IngredientId = 2, Amount = "1 adet", SortOrder = 5 },
+            new RecipeIngredient { RecipeId = 4, IngredientId = 15, Amount = "2 su bardağı", SortOrder = 6 },
+            new RecipeIngredient { RecipeId = 4, IngredientId = 4, Amount = "1 tatlı kaşığı", SortOrder = 7 },
+            // Çoban Salatası
+            new RecipeIngredient { RecipeId = 5, IngredientId = 10, Amount = "3 adet", SortOrder = 1 },
+            new RecipeIngredient { RecipeId = 5, IngredientId = 16, Amount = "2 adet", SortOrder = 2 },
+            new RecipeIngredient { RecipeId = 5, IngredientId = 11, Amount = "2 adet", SortOrder = 3 },
+            new RecipeIngredient { RecipeId = 5, IngredientId = 2, Amount = "1 adet", SortOrder = 4 },
+            new RecipeIngredient { RecipeId = 5, IngredientId = 17, Amount = "3 yemek kaşığı", SortOrder = 5 },
+            new RecipeIngredient { RecipeId = 5, IngredientId = 18, Amount = "2 yemek kaşığı", SortOrder = 6 },
+            new RecipeIngredient { RecipeId = 5, IngredientId = 4, Amount = "göz kararı", SortOrder = 7 },
+            // İrmik Helvası
+            new RecipeIngredient { RecipeId = 6, IngredientId = 19, Amount = "1 su bardağı", SortOrder = 1 },
+            new RecipeIngredient { RecipeId = 6, IngredientId = 20, Amount = "1 su bardağı", SortOrder = 2 },
+            new RecipeIngredient { RecipeId = 6, IngredientId = 3, Amount = "2 su bardağı", SortOrder = 3 },
+            // Sütlaç
+            new RecipeIngredient { RecipeId = 7, IngredientId = 21, Amount = "1 litre", SortOrder = 1 },
+            new RecipeIngredient { RecipeId = 7, IngredientId = 22, Amount = "1 çay bardağı", SortOrder = 2 },
+            new RecipeIngredient { RecipeId = 7, IngredientId = 20, Amount = "1 su bardağı", SortOrder = 3 },
+            // Menemen
+            new RecipeIngredient { RecipeId = 8, IngredientId = 10, Amount = "4 adet", SortOrder = 1 },
+            new RecipeIngredient { RecipeId = 8, IngredientId = 11, Amount = "3 adet", SortOrder = 2 },
+            new RecipeIngredient { RecipeId = 8, IngredientId = 14, Amount = "3 adet", SortOrder = 3 },
+            new RecipeIngredient { RecipeId = 8, IngredientId = 12, Amount = "2 yemek kaşığı", SortOrder = 4 },
+            new RecipeIngredient { RecipeId = 8, IngredientId = 4, Amount = "göz kararı", SortOrder = 5 }
         );
     }
 }
