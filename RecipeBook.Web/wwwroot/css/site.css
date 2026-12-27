@@ -89,6 +89,7 @@ a { color: var(--primary); }
   display: flex;
   gap: 8px;
   flex: 0 1 380px;
+  margin-left: auto;
 }
 
 .search input {
@@ -174,7 +175,7 @@ a { color: var(--primary); }
   .category-menu a { border: 1px solid var(--line); background: var(--surface); }
 
   .site-header__inner { flex-wrap: wrap; }
-  .search { flex-basis: 100%; }
+  .search { order: 1; flex-basis: 100%; }
 }
 
 /* --- Tarif listesi --- */
@@ -457,3 +458,102 @@ a { color: var(--primary); }
 }
 
 .button:hover { background: #143672; cursor: pointer; }
+
+.button--accent { background: #bf3b22; }
+.button--accent:hover { background: #9d2f1a; }
+
+.button--plain { background: none; color: var(--primary); }
+.button--plain:hover { background: none; text-decoration: underline; }
+
+.message {
+  margin-bottom: 24px;
+  padding: 12px 18px;
+  background: #e4f1e7;
+  border: 1px solid #b5d6bd;
+  border-radius: 10px;
+  color: #1f5a2f;
+  font-weight: 600;
+}
+
+/* --- Form --- */
+.form {
+  display: grid;
+  gap: 24px;
+  max-width: 720px;
+  padding: 32px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.field {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.field label:not(.choice),
+.field legend { padding: 0; font-weight: 600; }
+
+.field legend { margin-bottom: 6px; }
+.field small { margin-left: 4px; color: var(--ink-soft); font-size: 0.875rem; font-weight: 400; }
+
+.field input:not([type="checkbox"], [type="radio"]),
+.field textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 14px;
+  background: var(--page);
+  border: 1px solid #8593a8;
+  border-radius: 10px;
+  color: var(--ink);
+  font: inherit;
+}
+
+.field textarea { resize: vertical; }
+
+.field .input-validation-error:not([type="checkbox"], [type="radio"]) { border-color: #b3261e; }
+
+.field__error { color: #b3261e; font-size: 0.9375rem; }
+.field__error:empty { display: none; }
+
+.field-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 24px 16px;
+}
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.choice {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding-inline: 14px;
+  border: 1px solid #8593a8;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.choice input { width: 18px; height: 18px; margin: 0; accent-color: var(--primary); }
+.choice:has(input:checked) { background: #e8eef8; border-color: var(--primary); }
+
+.form__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 8px;
+}
+
+@media (max-width: 760px) {
+  .form { padding: 24px 20px; }
+}

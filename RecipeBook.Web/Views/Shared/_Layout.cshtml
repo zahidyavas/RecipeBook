@@ -21,10 +21,16 @@
                        placeholder="Tarif ara" aria-label="Tarif adı" />
                 <button class="button" type="submit">Ara</button>
             </form>
+            <a class="button button--accent" asp-controller="Recipe" asp-action="Create">Yeni tarif</a>
         </div>
     </header>
 
     <main class="container site-main">
+        @* Kaydetme gibi işlemlerden sonra controller'ın bıraktığı mesaj. Okununca silinir. *@
+        @if (TempData["Message"] is string message)
+        {
+            <p class="message" role="status">@message</p>
+        }
         @RenderBody()
     </main>
 

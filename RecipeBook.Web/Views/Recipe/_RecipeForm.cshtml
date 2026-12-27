@@ -1,0 +1,71 @@
+@model RecipeFormViewModel
+@{
+    // Enum adları İngilizce, ekranda Türkçe karşılıkları görünür.
+    var difficulties = new[] { ("Easy", "Kolay"), ("Medium", "Orta"), ("Hard", "Zor") };
+}
+
+<div class="field">
+    <label asp-for="Name">Tarif adı</label>
+    <input asp-for="Name" autocomplete="off" />
+    <span class="field__error" asp-validation-for="Name"></span>
+</div>
+
+<div class="field">
+    <label asp-for="Description">Kısa açıklama <small>isteğe bağlı</small></label>
+    <textarea asp-for="Description" rows="2"></textarea>
+    <span class="field__error" asp-validation-for="Description"></span>
+</div>
+
+<fieldset class="field">
+    <legend>Kategoriler</legend>
+    <div class="choices">
+        @foreach (var category in Model.CategoryOptions)
+        {
+            <label class="choice">
+                <input type="checkbox" name="CategoryIds" value="@category.Id"
+                       checked="@Model.CategoryIds.Contains(category.Id)"
+                       data-rule-required="true" data-msg-required="En az bir kategori seçiniz." />
+                <span>@category.Name</span>
+            </label>
+        }
+    </div>
+    <span class="field__error" asp-validation-for="CategoryIds"></span>
+</fieldset>
+
+<fieldset class="field">
+    <legend>Zorluk</legend>
+    <div class="choices">
+        @foreach (var (value, text) in difficulties)
+        {
+            <label class="choice">
+                <input type="radio" asp-for="Difficulty" value="@value" id="Difficulty_@value" />
+                <span>@text</span>
+            </label>
+        }
+    </div>
+    <span class="field__error" asp-validation-for="Difficulty"></span>
+</fieldset>
+
+<div class="field-row">
+    <div class="field">
+        <label asp-for="PrepMinutes">Hazırlık <small>dakika</small></label>
+        <input asp-for="PrepMinutes" step="1" inputmode="numeric" />
+        <span class="field__error" asp-validation-for="PrepMinutes"></span>
+    </div>
+    <div class="field">
+        <label asp-for="CookMinutes">Pişirme <small>dakika, yoksa 0</small></label>
+        <input asp-for="CookMinutes" step="1" inputmode="numeric" />
+        <span class="field__error" asp-validation-for="CookMinutes"></span>
+    </div>
+    <div class="field">
+        <label asp-for="Servings">Porsiyon <small>kişi</small></label>
+        <input asp-for="Servings" step="1" inputmode="numeric" />
+        <span class="field__error" asp-validation-for="Servings"></span>
+    </div>
+</div>
+
+<div class="field">
+    <label asp-for="Instructions">Yapılışı <small>her satır bir adım</small></label>
+    <textarea asp-for="Instructions" rows="8"></textarea>
+    <span class="field__error" asp-validation-for="Instructions"></span>
+</div>

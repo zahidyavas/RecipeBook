@@ -37,6 +37,10 @@
     <div class="recipe__body">
         <section>
             <h2>Malzemeler</h2>
+            @if (Model.Ingredients.Count == 0)
+            {
+                <p>Malzeme eklenmemiş.</p>
+            }
             <ul class="ingredients">
                 @foreach (var ingredient in Model.Ingredients)
                 {

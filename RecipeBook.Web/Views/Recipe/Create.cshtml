@@ -1,0 +1,20 @@
+@model RecipeFormViewModel
+@{
+    ViewData["Title"] = "Yeni tarif";
+}
+
+<div class="page-head">
+    <h1>Yeni tarif</h1>
+</div>
+
+<form class="form" asp-action="Create" method="post">
+    <partial name="_RecipeForm" />
+    <div class="form__actions">
+        <button class="button" type="submit">Kaydet</button>
+        <a class="button button--plain" asp-action="Index" asp-route-category="">Vazgeç</a>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
