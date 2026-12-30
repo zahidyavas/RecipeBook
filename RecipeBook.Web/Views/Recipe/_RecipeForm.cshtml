@@ -64,6 +64,23 @@
     </div>
 </div>
 
+<fieldset class="field" id="ingredients">
+    <legend>Malzemeler <small>ad ve miktar</small></legend>
+    <ul class="ingredient-rows">
+        @for (int i = 0; i < Model.Ingredients.Count; i++)
+        {
+            <partial name="_IngredientRow" model="Model.Ingredients[i]" view-data='new ViewDataDictionary(ViewData) { ["Index"] = i }' />
+        }
+    </ul>
+    <span class="field__error" asp-validation-for="Ingredients"></span>
+    <button class="button button--plain" type="button" id="add-ingredient">+ Malzeme ekle</button>
+
+    @* Ekranda görünmez. "Malzeme ekle"ye basılınca recipe-form.js bunun kopyasını listeye ekler. *@
+    <template>
+        <partial name="_IngredientRow" model="new IngredientRowViewModel()" view-data='new ViewDataDictionary(ViewData) { ["Index"] = "__index__" }' />
+    </template>
+</fieldset>
+
 <div class="field">
     <label asp-for="Instructions">Yapılışı <small>her satır bir adım</small></label>
     <textarea asp-for="Instructions" rows="8"></textarea>

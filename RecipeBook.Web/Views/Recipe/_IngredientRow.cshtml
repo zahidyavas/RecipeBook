@@ -1,0 +1,21 @@
+@model IngredientRowViewModel
+@{
+    // Satırın sırası _RecipeForm'dan gelir. Yeni satır şablonunda "__index__" yazar, sayıyı JavaScript koyar.
+    var name = $"Ingredients[{ViewData["Index"]}]";
+}
+
+<li class="ingredient-row">
+    <div class="field">
+        <input name="@(name).Name" value="@Model.Name" maxlength="60" placeholder="pirinç"
+               aria-label="Malzeme adı" autocomplete="off" />
+        @Html.ValidationMessage($"{name}.Name", new { @class = "field__error" })
+    </div>
+    <div class="field">
+        <input name="@(name).Amount" value="@Model.Amount" maxlength="50" placeholder="200 gr"
+               aria-label="Miktar" autocomplete="off" />
+        @Html.ValidationMessage($"{name}.Amount", new { @class = "field__error" })
+    </div>
+    <button class="ingredient-row__remove" type="button" aria-label="Bu malzemeyi çıkar" title="Çıkar">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" /></svg>
+    </button>
+</li>

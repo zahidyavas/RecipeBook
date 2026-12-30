@@ -547,6 +547,48 @@ a { color: var(--primary); }
 .choice input { width: 18px; height: 18px; margin: 0; accent-color: var(--primary); }
 .choice:has(input:checked) { background: #e8eef8; border-color: var(--primary); }
 
+.ingredient-rows {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ingredient-row {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr) 44px;
+  align-items: start;
+  gap: 8px;
+}
+
+.ingredient-row .field:has(.field-validation-error) input { border-color: #b3261e; }
+
+.ingredient-row__remove {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 10px;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+
+.ingredient-row__remove:hover { background: #fbe9e7; color: #b3261e; }
+
+.ingredient-row__remove svg {
+  width: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+#add-ingredient { justify-self: start; padding-inline: 0; }
+
 .form__actions {
   display: flex;
   flex-wrap: wrap;
