@@ -37,6 +37,9 @@ public class RecipeFormViewModel
     [MinLength(1, ErrorMessage = "En az bir kategori seçiniz.")]
     public List<int> CategoryIds { get; set; } = new List<int>();
 
+    // Malzeme satırları, formdaki sırayla.
+    public List<IngredientRowViewModel> Ingredients { get; set; } = new List<IngredientRowViewModel>();
+
     // Formda gösterilecek bütün kategoriler. Formdan geri gelmez, controller her seferinde doldurur.
     public List<CategoryOptionViewModel> CategoryOptions { get; set; } = new List<CategoryOptionViewModel>();
 
