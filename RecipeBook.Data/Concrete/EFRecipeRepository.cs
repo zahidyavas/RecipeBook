@@ -41,8 +41,18 @@ public class EFRecipeRepository : IRecipeRepository
         return FilterRecipes(category, search).Count();
     }
     
-    // Tek bir tarifi kategorileri ve malzemeleriyle birlikte getirir.
     public Recipe? GetByUrl(string url)
+    {
+        return RecipesWithDetails().FirstOrDefault(r => r.Url == url);
+    }
+
+    public Recipe? GetById(int id)
+    {
+        return RecipesWithDetails().FirstOrDefault(r => r.Id == id);
+    }
+
+    // Tarifleri kategorileri ve malzemeleriyle birlikte getiren ortak sorgu.
+    private IQueryable<Recipe> RecipesWithDetails()
     {
         return _context.Recipes
             .Include(r => r.Categories)
@@ -51,8 +61,7 @@ public class EFRecipeRepository : IRecipeRepository
                 // ThenInclude: her satırın bağlı olduğu malzemeyi (adını) de yükler.
                 .ThenInclude(ri => ri.Ingredient)
             // Kategoriler ve malzemeler ayrı sorgularla çekilir, satırlar birbiriyle çarpılmaz.
-            .AsSplitQuery()
-            .FirstOrDefault(r => r.Url == url);
+            .AsSplitQuery();
     }
 
     // Ortak filtre. Liste ve sayı aynı filtreyi kullansın diye tek yerdedir.
@@ -85,21 +94,29 @@ public class EFRecipeRepository : IRecipeRepository
 
     public void Create(Recipe recipe)
     {
-        recipe.Url = CreateUniqueUrl(recipe.Name);
+        recipe.Url = CreateUniqueUrl(recipe);
         // Add yalnızca "bunu ekleyeceğim" der, veritabanına SaveChanges yazar.
         _context.Recipes.Add(recipe);
         _context.SaveChanges();
     }
 
-    // Addan adres üretir. Adres doluysa sonuna numara ekler: mercimek-corbasi, mercimek-corbasi-2...
-    private string CreateUniqueUrl(string name)
+    public void Update(Recipe recipe)
     {
-        string baseUrl = SlugHelper.Create(name);
+        recipe.Url = CreateUniqueUrl(recipe);
+        // Tarif bu context'ten geldiği için EF Core neyin değiştiğini bilir, yalnızca onları yazar.
+        _context.SaveChanges();
+    }
+
+    // Addan adres üretir. Adres doluysa sonuna numara ekler: mercimek-corbasi, mercimek-corbasi-2...
+    private string CreateUniqueUrl(Recipe recipe)
+    {
+        string baseUrl = SlugHelper.Create(recipe.Name);
         string url = baseUrl;
         int number = 2;
 
-        // Bu adreste tarif olduğu sürece bir sonraki numarayı dener.
-        while (_context.Recipes.Any(r => r.Url == url))
+        // Bu adreste başka bir tarif olduğu sürece bir sonraki numarayı dener.
+        // r.Id != recipe.Id: tarifin kendi adresi dolu sayılmaz.
+        while (_context.Recipes.Any(r => r.Url == url && r.Id != recipe.Id))
         {
             url = $"{baseUrl}-{number}";
             number++;

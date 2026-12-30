@@ -17,6 +17,12 @@ public interface IRecipeRepository
     // Adresteki parçaya göre tek tarif getirir, bulamazsa null döner. Detay sayfası kullanır.
     Recipe? GetByUrl(string url);
 
+    // Id'ye göre tek tarif getirir, bulamazsa null döner. Düzenleme sayfası kullanır.
+    Recipe? GetById(int id);
+
     // Yeni tarifi kaydeder. Url'yi tarifin adından kendisi üretir.
     void Create(Recipe recipe);
+
+    // GetById ile getirilip değiştirilen tarifi kaydeder. Ad değiştiyse Url de yenilenir.
+    void Update(Recipe recipe);
 }
