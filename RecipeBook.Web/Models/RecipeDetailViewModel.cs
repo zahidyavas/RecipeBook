@@ -5,6 +5,8 @@ namespace RecipeBook.Web.Models;
 // Detay sayfasının modeli.
 public class RecipeDetailViewModel
 {
+    // "Düzenle" linki kullanır: /Recipe/Edit/5
+    public int Id { get; set; }
     public string Name { get; set; } = string.Empty;
     public string? Description { get; set; }
     public int PrepMinutes { get; set; }

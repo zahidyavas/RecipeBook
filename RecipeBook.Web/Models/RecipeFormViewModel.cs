@@ -43,4 +43,6 @@ public class RecipeFormViewModel
     // Formda gösterilecek bütün kategoriler. Formdan geri gelmez, controller her seferinde doldurur.
     public List<CategoryOptionViewModel> CategoryOptions { get; set; } = new List<CategoryOptionViewModel>();
 
+    // Düzenlenen tarifin adresi, "Vazgeç" linki kullanır. Yeni tarifte boştur.
+    public string? Url { get; set; }
 }
