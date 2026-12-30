@@ -91,6 +91,7 @@ namespace RecipeBook.Web.Controllers
 
             var model = new RecipeDetailViewModel
             {
+                Id = recipe.Id,
                 Name = recipe.Name,
                 Description = recipe.Description,
                 PrepMinutes = recipe.PrepMinutes,
@@ -151,6 +152,67 @@ namespace RecipeBook.Web.Controllers
             TempData["Message"] = "Tarif kaydedildi.";
             return RedirectToAction("Details", new { url = recipe.Url });
         }
+
+        [HttpGet] // Düzenleme formunu dolu açar: /Recipe/Edit/5
+        public IActionResult Edit(int id)
+        {
+            var recipe = _recipeRepository.GetById(id);
+            if(recipe == null)
+            {
+                return NotFound();
+            }
+
+            var form = new RecipeFormViewModel
+            {
+                Name = recipe.Name,
+                Description = recipe.Description,
+                Instructions = recipe.Instructions,
+                PrepMinutes = recipe.PrepMinutes,
+                CookMinutes = recipe.CookMinutes,
+                Servings = recipe.Servings,
+                Difficulty = recipe.Difficulty,
+                // Tarifin kategorileri formda işaretli gelir.
+                CategoryIds = recipe.Categories.Select(c => c.Id).ToList(),
+                Ingredients = recipe.RecipeIngredients
+                    .Select(ri => new IngredientRowViewModel
+                    {
+                        Name = ri.Ingredient.Name,
+                        Amount = ri.Amount
+                    })
+                    .ToList(),
+                CategoryOptions = GetCategoryOptions(),
+                Url = recipe.Url
+            };
+            return View(form);
+        }
+
+        [HttpPost] // id adresten, form ise gönderilen alanlardan gelir.
+        [ValidateAntiForgeryToken]
+        public IActionResult Edit(int id, RecipeFormViewModel form)
+        {
+            var recipe = _recipeRepository.GetById(id);
+            if(recipe == null)
+            {
+                return NotFound();
+            }
+
+            ValidateForm(form);
+
+            if(!ModelState.IsValid)
+            {
+                form.CategoryOptions = GetCategoryOptions();
+                form.Url = recipe.Url;
+                return View(form);
+            }
+
+            // CreatedAt'e dokunulmaz, eklenme tarihi aynı kalır.
+            FillRecipe(recipe, form);
+            _recipeRepository.Update(recipe);
+
+            TempData["Message"] = "Değişiklikler kaydedildi.";
+            return RedirectToAction("Details", new { url = recipe.Url });
+        }
+
         // Formdaki kutucuklar için bütün kategoriler.
         private List<CategoryOptionViewModel> GetCategoryOptions()
         {
