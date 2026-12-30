@@ -125,14 +125,7 @@ namespace RecipeBook.Web.Controllers
             {
                 // Form üç boş malzeme satırıyla açılır.
                 Ingredients = new List<IngredientRowViewModel> { new(), new(), new() },
-
-                CategoryOptions = _categoryRepository.GetAll()
-                    .Select(c => new CategoryOptionViewModel
-                    {
-                        Id = c.Id,
-                        Name = c.Name
-                    })
-                    .ToList()
+                CategoryOptions = GetCategoryOptions()
             };
             return View(form);
         }
@@ -141,47 +134,62 @@ namespace RecipeBook.Web.Controllers
         [ValidateAntiForgeryToken]
         public IActionResult Create(RecipeFormViewModel form)
         {
-            ValidateIngredients(form.Ingredients);
-            // Ad yalnızca "!!!" gibi işaretlerden oluşuyorsa adres üretilemez.
-            if(ModelState.IsValid && SlugHelper.Create(form.Name) == "")
-            {
-                ModelState.AddModelError("Name", "Tarif adında en az bir harf ya da rakam bulunmalıdır.");
-            }
+            ValidateForm(form);
 
             // Hata varsa hiçbir şey kaydedilmez, form girilenlerle birlikte yeniden gösterilir.
             if(!ModelState.IsValid)
             {
-                form.CategoryOptions = _categoryRepository.GetAll()
-                    .Select(c => new CategoryOptionViewModel
-                    {
-                        Id = c.Id,
-                        Name = c.Name
-                    })
-                    .ToList();
+                form.CategoryOptions = GetCategoryOptions();
                 return View(form);
             }
 
-            var recipe = new Recipe
-            {
-                Name = form.Name.Trim(),
-                Description = form.Description,
-                Instructions = form.Instructions,
-                // .Value: int? içindeki sayıyı verir. Doğrulama geçtiği için boş olamaz.
-                PrepMinutes = form.PrepMinutes!.Value,
-                CookMinutes = form.CookMinutes!.Value,
-                Servings = form.Servings!.Value,
-                Difficulty = form.Difficulty!.Value,
-                Categories = _categoryRepository.GetByIds(form.CategoryIds),
-                RecipeIngredients = CreateRecipeIngredients(form.Ingredients),
-                CreatedAt = DateTime.Now
-            };
+            var recipe = new Recipe { CreatedAt = DateTime.Now };
+            FillRecipe(recipe, form);
             _recipeRepository.Create(recipe);
 
             // TempData: bir sonraki sayfada bir kez okunur, sonra kaybolur.
             TempData["Message"] = "Tarif kaydedildi.";
             return RedirectToAction("Details", new { url = recipe.Url });
         }
-            // Malzeme satırlarını kontrol eder, her hatayı kendi satırının altına yazar.
+        // Formdaki kutucuklar için bütün kategoriler.
+        private List<CategoryOptionViewModel> GetCategoryOptions()
+        {
+            return _categoryRepository.GetAll()
+                .Select(c => new CategoryOptionViewModel
+                {
+                    Id = c.Id,
+                    Name = c.Name
+                })
+                .ToList();
+        }
+
+        // Attribute'larla yazılamayan kontroller. Ekleme ve düzenleme birlikte kullanır.
+        private void ValidateForm(RecipeFormViewModel form)
+        {
+            ValidateIngredients(form.Ingredients);
+
+            // Ad yalnızca "!!!" gibi işaretlerden oluşuyorsa adres üretilemez.
+            if(ModelState.IsValid && SlugHelper.Create(form.Name) == "")
+            {
+                ModelState.AddModelError("Name", "Tarif adında en az bir harf ya da rakam bulunmalıdır.");
+            }
+        }
+
+        // Formdaki bilgileri tarife aktarır. Ekleme ve düzenleme birlikte kullanır.
+        private void FillRecipe(Recipe recipe, RecipeFormViewModel form)
+        {
+            recipe.Name = form.Name.Trim();
+            recipe.Description = form.Description;
+            recipe.Instructions = form.Instructions;
+            // .Value: int? içindeki sayıyı verir. Doğrulama geçtiği için boş olamaz.
+            recipe.PrepMinutes = form.PrepMinutes!.Value;
+            recipe.CookMinutes = form.CookMinutes!.Value;
+            recipe.Servings = form.Servings!.Value;
+            recipe.Difficulty = form.Difficulty!.Value;
+            recipe.Categories = _categoryRepository.GetByIds(form.CategoryIds);
+            recipe.RecipeIngredients = CreateRecipeIngredients(form.Ingredients);
+        }
+        // Malzeme satırlarını kontrol eder, her hatayı kendi satırının altına yazar.
         private void ValidateIngredients(List<IngredientRowViewModel> rows)
         {
             // All: satırların hepsi boş mu? Hiç satır yoksa da true döner.
