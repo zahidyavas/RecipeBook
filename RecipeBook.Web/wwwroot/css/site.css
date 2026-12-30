@@ -342,7 +342,7 @@ a { color: var(--primary); }
 .recipe__actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 8px 24px;
   padding: 12px 32px;
   border-top: 1px solid var(--line);
 }
@@ -475,6 +475,30 @@ a { color: var(--primary); }
 
 .button--plain { background: none; color: var(--primary); }
 .button--plain:hover { background: none; text-decoration: underline; }
+
+.button--danger { color: #b3261e; }
+
+/* --- Onay penceresi --- */
+.dialog {
+  width: min(420px, calc(100% - 40px));
+  padding: 24px;
+  background: var(--surface);
+  border: 0;
+  border-radius: var(--radius);
+  color: var(--ink);
+}
+
+.dialog::backdrop { background: rgb(20 35 63 / 0.5); }
+
+.dialog h2 { margin: 0 0 8px; font-size: 1.5rem; }
+.dialog p { margin: 0 0 24px; overflow-wrap: anywhere; }
+
+.dialog__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
 
 .message {
   margin-bottom: 24px;

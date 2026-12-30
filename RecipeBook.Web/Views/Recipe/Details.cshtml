@@ -61,5 +61,23 @@
 
     <footer class="recipe__actions">
         <a class="button button--plain" asp-action="Edit" asp-route-id="@Model.Id">Düzenle</a>
+        <button class="button button--plain button--danger" type="button" id="open-delete">Sil</button>
     </footer>
 </article>
+
+@* Onay penceresi. "Sil"e basılınca recipe-detail.js açar, silme isteğini içindeki form gönderir. *@
+<dialog class="dialog" id="delete-dialog" aria-labelledby="delete-title">
+    <form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+        <h2 id="delete-title">Tarif silinsin mi?</h2>
+        <p><strong>@Model.Name</strong> kalıcı olarak silinir, geri alınamaz.</p>
+        <div class="dialog__actions">
+            @* formmethod="dialog": formu göndermeden pencereyi kapatır. *@
+            <button class="button button--plain" type="submit" formmethod="dialog" autofocus>Vazgeç</button>
+            <button class="button button--accent" type="submit">Tarifi sil</button>
+        </div>
+    </form>
+</dialog>
+
+@section Scripts {
+    <script src="~/js/recipe-detail.js" asp-append-version="true"></script>
+}
