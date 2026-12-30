@@ -26,6 +26,7 @@ builder.Services.AddDbContext<RecipeDbContext>(options =>
 // AddScoped: her istek için bir tane oluşturulur, istek bitince silinir.
 builder.Services.AddScoped<IRecipeRepository, EFRecipeRepository>();
 builder.Services.AddScoped<ICategoryRepository, EFCategoryRepository>();
+builder.Services.AddScoped<IIngredientRepository, EFIngredientRepository>();
 
 // Servisler tamam, uygulama oluşturulur. Bundan sonrası isteklerin geçtiği adımlardır ve sıraları önemlidir.
 var app = builder.Build();
