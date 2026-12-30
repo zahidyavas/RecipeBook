@@ -213,6 +213,23 @@ namespace RecipeBook.Web.Controllers
             return RedirectToAction("Details", new { url = recipe.Url });
         }
 
+        [HttpPost] // Yalnızca POST: /Recipe/Delete/5 adresini tarayıcıya yazmak tarifi silmez.
+        [ValidateAntiForgeryToken]
+        public IActionResult Delete(int id)
+        {
+            var recipe = _recipeRepository.GetById(id);
+            if(recipe == null)
+            {
+                return NotFound();
+            }
+
+            _recipeRepository.Delete(recipe);
+
+            // Silinen tarifin sayfası artık yok, bu yüzden listeye dönülür.
+            TempData["Message"] = "Tarif silindi.";
+            return RedirectToAction("Index");
+        }
+
         // Formdaki kutucuklar için bütün kategoriler.
         private List<CategoryOptionViewModel> GetCategoryOptions()
         {
