@@ -15,11 +15,13 @@ namespace RecipeBook.Web.Controllers
         // Veriye bu iki repository ile ulaşılır. Controller veritabanını doğrudan kullanmaz.
         private readonly IRecipeRepository _recipeRepository;
         private readonly ICategoryRepository _categoryRepository;
+        private readonly IIngredientRepository _ingredientRepository;
         // ASP.NET Core, Program.cs içindeki AddScoped satırlarına bakıp bu nesneleri buraya verir.
-        public RecipeController(IRecipeRepository recipeRepository, ICategoryRepository categoryRepository)
+        public RecipeController(IRecipeRepository recipeRepository, ICategoryRepository categoryRepository, IIngredientRepository ingredientRepository)
         {
             _recipeRepository = recipeRepository;
             _categoryRepository = categoryRepository;
+            _ingredientRepository = ingredientRepository;
         }
 
         // Tarif listesi: /, /tarifler, /tarifler/corba, /tarifler?q=mercimek&page=2
@@ -121,6 +123,9 @@ namespace RecipeBook.Web.Controllers
         {
             var form = new RecipeFormViewModel
             {
+                // Form üç boş malzeme satırıyla açılır.
+                Ingredients = new List<IngredientRowViewModel> { new(), new(), new() },
+
                 CategoryOptions = _categoryRepository.GetAll()
                     .Select(c => new CategoryOptionViewModel
                     {
@@ -136,6 +141,7 @@ namespace RecipeBook.Web.Controllers
         [ValidateAntiForgeryToken]
         public IActionResult Create(RecipeFormViewModel form)
         {
+            ValidateIngredients(form.Ingredients);
             // Ad yalnızca "!!!" gibi işaretlerden oluşuyorsa adres üretilemez.
             if(ModelState.IsValid && SlugHelper.Create(form.Name) == "")
             {
@@ -166,6 +172,7 @@ namespace RecipeBook.Web.Controllers
                 Servings = form.Servings!.Value,
                 Difficulty = form.Difficulty!.Value,
                 Categories = _categoryRepository.GetByIds(form.CategoryIds),
+                RecipeIngredients = CreateRecipeIngredients(form.Ingredients),
                 CreatedAt = DateTime.Now
             };
             _recipeRepository.Create(recipe);
@@ -173,6 +180,56 @@ namespace RecipeBook.Web.Controllers
             // TempData: bir sonraki sayfada bir kez okunur, sonra kaybolur.
             TempData["Message"] = "Tarif kaydedildi.";
             return RedirectToAction("Details", new { url = recipe.Url });
+        }
+            // Malzeme satırlarını kontrol eder, her hatayı kendi satırının altına yazar.
+        private void ValidateIngredients(List<IngredientRowViewModel> rows)
+        {
+            // All: satırların hepsi boş mu? Hiç satır yoksa da true döner.
+            if(rows.All(r => r.IsEmpty))
+            {
+                ModelState.AddModelError("Ingredients", "En az bir malzeme giriniz.");
+            }
+
+            // HashSet: aynı değeri iki kez tutmayan liste.
+            var names = new HashSet<string>();
+
+            for(int i = 0; i < rows.Count; i++)
+            {
+                if(rows[i].IsEmpty)
+                {
+                    continue; // Boş satırı atla, sıradakine geç.
+                }
+
+                if(string.IsNullOrWhiteSpace(rows[i].Name))
+                {
+                    ModelState.AddModelError($"Ingredients[{i}].Name", "Malzeme adı zorunludur.");
+                }
+                // Add: değer zaten varsa eklemez ve false döner.
+                else if(!names.Add(IngredientHelper.Normalize(rows[i].Name!)))
+                {
+                    ModelState.AddModelError($"Ingredients[{i}].Name", "Aynı malzeme iki kez girilemez.");
+                }
+
+                if(string.IsNullOrWhiteSpace(rows[i].Amount))
+                {
+                    ModelState.AddModelError($"Ingredients[{i}].Amount", "Miktar zorunludur.");
+                }
+            }
+        }
+
+        // Formdaki dolu satırları veritabanına kaydedilecek satırlara çevirir.
+        private List<RecipeIngredient> CreateRecipeIngredients(List<IngredientRowViewModel> rows)
+        {
+            return rows
+                .Where(r => !r.IsEmpty)
+                // index: satırın sırası, 0'dan başlar.
+                .Select((r, index) => new RecipeIngredient
+                {
+                    Ingredient = _ingredientRepository.GetOrCreate(r.Name!),
+                    Amount = r.Amount!.Trim(),
+                    SortOrder = index + 1
+                })
+                .ToList();
         }
     }
 }
