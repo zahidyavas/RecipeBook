@@ -1,0 +1,22 @@
+@model RecipeFormViewModel
+@{
+    ViewData["Title"] = "Tarifi düzenle";
+}
+
+<div class="page-head">
+    <h1>Tarifi düzenle</h1>
+</div>
+
+@* id yazılmadı: bu sayfanın adresindeki id (/Recipe/Edit/5) kendiliğinden kullanılır. *@
+<form class="form" asp-action="Edit" method="post">
+    <partial name="_RecipeForm" />
+    <div class="form__actions">
+        <button class="button" type="submit">Kaydet</button>
+        <a class="button button--plain" asp-action="Details" asp-route-url="@Model.Url">Vazgeç</a>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/recipe-form.js" asp-append-version="true"></script>
+}

@@ -339,6 +339,16 @@ a { color: var(--primary); }
   padding: 32px;
 }
 
+.recipe__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px 32px;
+  border-top: 1px solid var(--line);
+}
+
+.recipe__actions .button--plain { padding-inline: 0; }
+
 .recipe__body h2 { margin-bottom: 12px; font-size: 1.5rem; }
 
 .ingredients,
@@ -394,7 +404,8 @@ a { color: var(--primary); }
   .recipe__intro,
   .recipe__body { padding: 24px 20px; }
 
-  .recipe__facts { padding-inline: 20px; }
+  .recipe__facts,
+  .recipe__actions { padding-inline: 20px; }
 }
 
 /* --- Sayfa numaraları --- */
