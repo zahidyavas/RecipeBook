@@ -107,6 +107,12 @@ public class EFRecipeRepository : IRecipeRepository
         _context.SaveChanges();
     }
 
+    public void Delete(Recipe recipe)
+    {
+        // Remove yalnızca "bunu sileceğim" der, veritabanından SaveChanges siler.
+        _context.Recipes.Remove(recipe);
+        _context.SaveChanges();
+    }
     // Addan adres üretir. Adres doluysa sonuna numara ekler: mercimek-corbasi, mercimek-corbasi-2...
     private string CreateUniqueUrl(Recipe recipe)
     {

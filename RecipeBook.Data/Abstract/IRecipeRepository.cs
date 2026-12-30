@@ -25,4 +25,7 @@ public interface IRecipeRepository
 
     // GetById ile getirilip değiştirilen tarifi kaydeder. Ad değiştiyse Url de yenilenir.
     void Update(Recipe recipe);
+
+    // Tarifi siler. Malzemeler ve kategoriler silinmez, yalnızca bu tarifle bağları kalkar.
+    void Delete(Recipe recipe);
 }
