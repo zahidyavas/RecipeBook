@@ -70,6 +70,43 @@ public class RecipesController : ControllerBase
         };
     }
 
+    // GET /api/recipes/1
+    // {id}: adresin sonundaki sayı, aynı adlı parametreye dolar.
+    [HttpGet("{id}")]
+    public ActionResult<RecipeDetailDto> GetRecipe(int id)
+    {
+        var recipe = _recipeRepository.GetById(id);
+        if(recipe == null)
+        {
+            return NotFound();
+        }
+
+        return new RecipeDetailDto
+        {
+            Id = recipe.Id,
+            Name = recipe.Name,
+            Url = recipe.Url,
+            Description = recipe.Description,
+            PrepMinutes = recipe.PrepMinutes,
+            CookMinutes = recipe.CookMinutes,
+            Servings = recipe.Servings,
+            Difficulty = GetDifficultyName(recipe.Difficulty),
+            Categories = recipe.Categories.Select(c => c.Name).ToList(),
+            // Malzemeler formda girildikleri sırayla gelir, sıralamayı repository yapar.
+            Ingredients = recipe.RecipeIngredients
+                .Select(ri => new RecipeIngredientDto
+                {
+                    Name = ri.Ingredient.Name,
+                    Amount = ri.Amount
+                })
+                .ToList(),
+            // Her satır bir adım, boş satırlar sayılmaz.
+            Steps = recipe.Instructions
+                .Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+                .ToList()
+        };
+    }
+
     // Enum adları İngilizce, API Türkçe karşılıklarını verir.
     // switch: soldaki değere uyan satırın sağındaki sonucu verir. _ : hiçbiri uymazsa.
     private static string GetDifficultyName(Difficulty.DifficultyLevel difficulty)
