@@ -13,7 +13,7 @@
 
 Ev tarifleri deftere, mesajlara ve ekran görüntülerine dağılır, gerektiğinde bulunamaz. Tarif Defteri hepsini tek yerde toplar: tarif bir kez girilir, sonra kategoriden ya da adından bulunur. Aynı tarifler bir Web API ile JSON olarak da okunabilir.
 
-**Öne çıkanlar:** katmanlı mimari · repository pattern · dependency injection · çoka çok ilişkiler · iki taraflı form doğrulama · DTO kullanan REST API
+**Öne çıkanlar:** katmanlı mimari · repository pattern · dependency injection · many-to-many relationships · form validation · DTO kullanan REST API
 
 [Ekranlar](#ekranlar) · [Mimari](#mimari) · [Teknik kararlar](#teknik-kararlar) · [API](#api) · [Kurulum](#kurulum)
 
